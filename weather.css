@@ -1,0 +1,282 @@
+/* Weather Animations - Inspired by mantoufan/yzhanWeather & Custom "Wow" Effects */
+
+/* Container for weather effects, behind everything */
+#weather-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* No z-index or z-index 0, to stack naturally before content */
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* --- SUNNY (Day) --- */
+.weather-sunny {
+    background: linear-gradient(to bottom, #4facfe 0%, #00f2fe 100%);
+}
+
+.weather-sunny::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255, 255, 200, 1) 20%, rgba(255, 215, 0, 0.6) 50%, rgba(255, 255, 255, 0) 70%);
+    border-radius: 50%;
+    box-shadow: 0 0 60px 30px rgba(255, 215, 0, 0.4);
+    animation: sunPulse 8s infinite alternate ease-in-out;
+}
+
+@keyframes sunPulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+/* --- NIGHT (Clear) --- */
+.weather-night {
+    background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+}
+
+.weather-night::before {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    box-shadow:
+        10vw 10vh 0 white, 20vw 20vh 1px white, 30vw 5vh 0 white, 40vw 30vh 1px white,
+        50vw 10vh 0 white, 60vw 40vh 1px white, 70vw 5vh 0 white, 80vw 20vh 1px white,
+        90vw 10vh 0 white, 15vw 80vh 1px white, 25vw 60vh 0 white, 35vw 90vh 1px white,
+        45vw 70vh 0 white, 55vw 85vh 1px white, 65vw 60vh 0 white, 75vw 90vh 1px white,
+        85vw 70vh 0 white, 95vw 80vh 1px white;
+    opacity: 0.8;
+    animation: twinkle 3s infinite alternate;
+}
+
+.weather-night::after {
+    content: '';
+    position: absolute;
+    top: 50px;
+    left: 80%;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    box-shadow: inset -20px 10px 0 0px #fff;
+    /* Crescent Moon */
+    transform: rotate(-20deg);
+    opacity: 0.9;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+}
+
+@keyframes twinkle {
+    0% {
+        opacity: 0.3;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* --- CLOUDY --- */
+.weather-cloudy {
+    background: linear-gradient(to bottom, #757F9A, #D7DDE8);
+}
+
+.cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 50px;
+    animation: cloudMove linear infinite;
+}
+
+.cloud::after,
+.cloud::before {
+    content: '';
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+}
+
+/* Specific Clouds */
+.cloud-1 {
+    width: 200px;
+    height: 60px;
+    top: 10%;
+    left: -200px;
+    animation-duration: 25s;
+    opacity: 0.9;
+}
+
+.cloud-1::after {
+    width: 80px;
+    height: 80px;
+    top: -40px;
+    left: 30px;
+}
+
+.cloud-1::before {
+    width: 60px;
+    height: 60px;
+    top: -25px;
+    left: 90px;
+}
+
+.cloud-2 {
+    width: 140px;
+    height: 50px;
+    top: 25%;
+    left: -150px;
+    animation-duration: 35s;
+    animation-delay: 5s;
+    opacity: 0.7;
+}
+
+.cloud-2::after {
+    width: 50px;
+    height: 50px;
+    top: -25px;
+    left: 25px;
+}
+
+.cloud-2::before {
+    width: 40px;
+    height: 40px;
+    top: -15px;
+    left: 60px;
+}
+
+@keyframes cloudMove {
+    0% {
+        left: -250px;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+/* --- RAIN --- */
+.weather-rain {
+    background: linear-gradient(to bottom, #203a43, #2c5364);
+}
+
+/* High performance rain using box-shadow */
+.rain-layer {
+    position: absolute;
+    top: -100px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: transparent;
+    animation: rainFall linear infinite;
+}
+
+.rain-layer::before {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.3);
+    /* Generate random rain drops via box-shadow */
+    box-shadow:
+        10vw 20vh 0 rgba(255, 255, 255, 0.2),
+        25vw 50vh 0 rgba(255, 255, 255, 0.2),
+        40vw 10vh 0 rgba(255, 255, 255, 0.2),
+        55vw 80vh 0 rgba(255, 255, 255, 0.2),
+        70vw 30vh 0 rgba(255, 255, 255, 0.2),
+        85vw 60vh 0 rgba(255, 255, 255, 0.2),
+        95vw 10vh 0 rgba(255, 255, 255, 0.2),
+        5vw 90vh 0 rgba(255, 255, 255, 0.2),
+        20vw 40vh 0 rgba(255, 255, 255, 0.2),
+        35vw 70vh 0 rgba(255, 255, 255, 0.2),
+        50vw 20vh 0 rgba(255, 255, 255, 0.2),
+        65vw 50vh 0 rgba(255, 255, 255, 0.2),
+        80vw 10vh 0 rgba(255, 255, 255, 0.2),
+        90vw 80vh 0 rgba(255, 255, 255, 0.2);
+}
+
+.rain-layer:nth-child(1) {
+    animation-duration: 1.5s;
+    opacity: 0.6;
+}
+
+.rain-layer:nth-child(2) {
+    animation-duration: 2s;
+    animation-delay: -0.5s;
+    opacity: 0.4;
+    transform: scale(0.8);
+}
+
+@keyframes rainFall {
+    0% {
+        transform: translateY(-100px);
+    }
+
+    100% {
+        transform: translateY(100vh);
+    }
+}
+
+/* --- SNOW --- */
+.weather-snow {
+    background: linear-gradient(to bottom, #83a4d4, #b6fbff);
+}
+
+.snow-layer {
+    position: absolute;
+    top: -10px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    animation: snowFall linear infinite;
+}
+
+.snow-layer::before {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: white;
+    box-shadow:
+        10vw 20vh 0 white, 20vw 50vh 0 white, 30vw 10vh 0 white,
+        40vw 80vh 0 white, 50vw 30vh 0 white, 60vw 60vh 0 white,
+        70vw 10vh 0 white, 80vw 90vh 0 white, 90vw 40vh 0 white;
+    filter: blur(1px);
+}
+
+.snow-layer:nth-child(1) {
+    animation-duration: 10s;
+    opacity: 0.9;
+}
+
+.snow-layer:nth-child(2) {
+    animation-duration: 15s;
+    animation-delay: -5s;
+    opacity: 0.6;
+    transform: scale(0.7);
+}
+
+@keyframes snowFall {
+    0% {
+        transform: translateY(-100px) rotate(0deg);
+    }
+
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+    }
+}
